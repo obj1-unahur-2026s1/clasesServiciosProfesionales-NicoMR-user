@@ -1,9 +1,56 @@
-import example.pepita
+import example.*
 
-describe "group of tests for pepita" {
+describe "ETAPA Nª1" {
+  var sanMartin
+  var rosario
+  var corrientes
+  var hurlingham
+  var juana
+  var melina
+  var rocio
+  var luciana
+  var empresa
+  method initialize() {
+    sanMartin = new Universidad(provincia = "Buenos Aires", honorarioRecomendable = 3500)
+    rosario = new Universidad(provincia = "Santa Fe", honorarioRecomendable = 2800)
+    corrientes = new Universidad(provincia = "Corrientes", honorarioRecomendable = 4200)
+    hurlingham = new Universidad(provincia = "Hurlingham", honorarioRecomendable = 8800)
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+    juana = new ProfesionalVinculado(universidad = rosario)
+    melina = new ProfesionalAsociado(universidad = corrientes)
+    
+    rocio = new ProfesionalLibre(
+      universidad = hurlingham, 
+      honorarioPorHora = 5000, 
+      provinciaEnLaQuePuede = #{"Santa Fe", "Cordoba", "Buenos Aires"}
+    )
+
+    luciana = new ProfesionalLibre(universidad = rosario, 
+    honorarioPorHora = 3200, 
+    provinciaEnLaQuePuede = #{"Santa Fe", "Entre Ríos"}
+    )
+
+    empresa = new Empresa(profesionales = #{juana, melina, luciana, rocio}, 
+    honorarioReferencia = 3500
+    )
+
   }
 
+  test "Estudiaron en tal universidad" {
+    assert.equals(2, empresa.cuantosEstudiaron(rosario))
+    assert.equals(1, empresa.cuantosEstudiaron(hurlingham))
+    assert.equals(0, empresa.cuantosEstudiaron(sanMartin))
+  }
+
+  test "Profesional Caro" {
+    assert.equals(#{rocio}, empresa.profesionalesCaros())
+  }
+
+  test "Universidades formadoras" {
+    assert.equals(#{rosario, corrientes, hurlingham}, empresa.universidadesFormadoras())
+  }
+
+  test "Profesional Barato" {
+    assert.equals(juana, empresa.profesionalMásBarato()) 
+  }
 }
